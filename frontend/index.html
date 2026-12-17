@@ -377,7 +377,14 @@
 
 <script src="config.js"></script>
 <script>
-const API_BASE = (window.MUSINEER_API_BASE || '').replace(/\/$/, '');
+// Backend address: a ?api=<url> link overrides config.js and is remembered in
+// this browser (handy when a tunnel URL rotates). ?api=reset clears it.
+const API_BASE = (() => {
+  const fromLink = new URLSearchParams(location.search).get('api');
+  if (fromLink === 'reset') localStorage.removeItem('musineerApiBase');
+  else if (fromLink) localStorage.setItem('musineerApiBase', fromLink);
+  return (localStorage.getItem('musineerApiBase') || window.MUSINEER_API_BASE || '').replace(/\/$/, '');
+})();
 
 function api(path) {
   return API_BASE + path;
@@ -388,7 +395,7 @@ async function readJson(res) {
   try {
     return JSON.parse(text);
   } catch {
-    throw new Error(`Couldn't reach the Musineer backend (got a non-JSON ${res.status} response). Check MUSINEER_API_BASE in config.js.`);
+    throw new Error(`Couldn't reach the Musineer backend (got a non-JSON ${res.status} response). Is the backend running? Check MUSINEER_API_BASE in config.js, or open this page with ?api=<backend URL>.`);
   }
 }
 

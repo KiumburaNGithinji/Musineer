@@ -26,6 +26,13 @@ Open http://127.0.0.1:8000, paste a YouTube link, pick MP3/WAV, convert.
 Converted files land in `downloads/` (gitignored) and are also downloadable
 from the browser.
 
+## Deploy (Netlify frontend + backend on this Mac)
+
+Run `scripts/serve-tunnel.sh`. It starts the backend and exposes it through a
+free localhost.run tunnel. The tunnel URL rotates from time to time; when it
+does, open `https://musineer.netlify.app/?api=<new URL>` (the browser remembers
+it; `?api=reset` clears it). Only works while the Mac is on and the script runs.
+
 ## Deploy (Netlify frontend + Render backend)
 
 Netlify only serves static files, so the Python backend runs on Render and the
